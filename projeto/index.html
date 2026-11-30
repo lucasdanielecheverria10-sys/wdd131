@@ -8,21 +8,22 @@
     <meta name="description"
         content="Conheça as principais trilhas de Florianópolis, descubra seus níveis de dificuldade e confira dicas para fazer caminhadas com segurança.">
     <title>Guia de Trilhas de Florianópolis</title>
-    <link rel="stylesheet" href="estilos/planejamentodosite.css">
-    <script src="scripts/planejamentodosite.js" defer></script>
+    <link rel="stylesheet" href="estilos/guia-trilha.css">
+    <script src="scripts/guia-trilha.js" defer></script>
 </head>
 
 <body>
     <header>
         <a href="index.html" aria-label="Página inicial do Guia de Trilhas de Florianópolis">
-            <img src="images/logo.png" alt="Logotipo do Guia de Trilhas de Florianópolis">
-        </a>
+            <img src="imagens/logo.webp" alt="Logotipo do Guia de Trilhas de Florianópolis"> </a>
 
         <nav aria-label="Navegação principal">
             <ul>
-                <li><a href="#inicio">Início</a></li>
+                <li><a href="index.html">Início</a></li>
                 <li><a href="trilhas.html">Trilhas</a></li>
-                <li><a href="#seguranca">Segurança</a></li>
+                <li><a href="segurança.html">Segurança</a></li>
+                <li><a href="referencias.html">Referéncias</a></li>
+
             </ul>
         </nav>
     </header>
@@ -30,60 +31,61 @@
     <main>
         <section id="inicio" class="principal" aria-labelledby="titulo-principal">
             <h1 id="titulo-principal">Explore Florianópolis</h1>
-            <img src="images/trilha.jpg" alt="Paisagem natural de uma trilha em Florianópolis">
+            <img src="imagens/paisagem.webp" alt="Paisagem natural de uma trilha em Florianópolis">
             <p>Descubra caminhos, paisagens e experiências ao ar livre na Ilha da Magia.</p>
             <a href="trilhas.html">Conheça as trilhas</a>
-            <form method="get" action="avaliacao.html">
+            <section class="formulario-trilha"></section>
+            <form action="avaliacao.html" method="get" class="fw1" id="form-trilha">
 
-                <label for="categoria">Categoria:</label>
-                <select id="categoria" name="categoria" required>
-                    <option value="" disabled selected>Selecione um produto:</option>
-                    <option value="opcao1">Tenis</option>
-                    <option value="opcao2">Garrafa de agua</option>
-                </select>
+                <h2>Encontre sua próxima aventura!</h2>
+                <p>Responda algumas perguntas e descubra qual tipo de trilha combina com você.</p>
 
-                <p>Avaliação (1 a 5):</p>
-                <input type="radio" id="nota1" name="nota" value="1" required>
-                <label for="nota1">1</label>
+                <fieldset>
+                    <legend>Venha ser um trilheiro</legend>
 
-                <input type="radio" id="nota2" name="nota" value="2" required>
-                <label for="nota2">2</label>
+                    <label for="nome">Nome: <span class="required">*</span></label>
+                    <input type="text" id="nome" name="nome" required>
 
-                <input type="radio" id="nota3" name="nota" value="3" required>
-                <label for="nota3">3</label>
+                    <label for="fone">Telefone: <span class="required">*</span></label>
+                    <input type="tel" id="fone" name="fone" placeholder="1234567890" required>
 
-                <input type="radio" id="nota4" name="nota" value="4" required>
-                <label for="nota4">4</label>
+                    <label for="email">Email: <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="abc123@gmail.com" required>
+                </fieldset>
 
-                <input type="radio" id="nota5" name="nota" value="5" required>
-                <label for="nota5">5</label>
+                <fieldset>
+                    <legend>Procurando pela sua melhor trilha</legend>
 
+                    <label for="experiencia">Qual seu nível de experiência? <span class="required">*</span></label>
+                    <select id="experiencia" name="experiencia" required>
+                        <option value="">Selecione</option>
+                        <option value="facil">Iniciante</option>
+                        <option value="moderado">Intermediário</option>
+                        <option value="dificil">Experiente</option>
+                    </select>
 
-                <label for="data">Data:</label>
-                <input type="date" id="data" name="data" required>
+                    <label for="distancia">Qual distância você prefere? <span class="required">*</span></label>
+                    <select id="distancia" name="distancia" required>
+                        <option value="">Selecione</option>
+                        <option value="5">Até 5 km</option>
+                        <option value="10">De 5 a 10 km</option>
+                        <option value="mais">Mais de 10 km</option>
+                    </select>
 
-                <p>Interesses:</p>
-                <input type="checkbox" id="check1" name="interesses" value="html">
-                <label for="check1">HTML</label>
+                    <label for="paisagem">Qual paisagem prefere? <span class="required">*</span></label>
+                    <select id="paisagem" name="paisagem" required>
+                        <option value="">Selecione</option>
+                        <option value="praia">Praias</option>
+                        <option value="floresta">Florestas</option>
+                        <option value="mirante">Mirantes</option>
+                        <option value="todas">Todas</option>
+                    </select>
+                </fieldset>
 
-                <input type="checkbox" id="check2" name="interesses" value="css">
-                <label for="check2">CSS</label>
+                <button type="submit" class="btn-submit">Encontrar trilhas</button>
+        </section>
+        </form>
 
-                <input type="checkbox" id="check3" name="interesses" value="js">
-                <label for="check3">JavaScript</label>
-
-                <input type="checkbox" id="check4" name="interesses" value="python">
-                <label for="check4">Python</label>
-
-
-                <label for="comentarios">Comentários:</label><br>
-                <textarea id="comentarios" name="comentarios" rows="4" cols="40"
-                    placeholder="Digite sua mensagem..."></textarea>
-
-
-                <button type="submit">Enviar</button>
-
-            </form>
         </section>
 
         <section aria-labelledby="titulo-apresentacao">
@@ -130,7 +132,9 @@
                 <li>Verifique a previsão do tempo antes de sair.</li>
                 <li>Respeite a sinalização e preserve a natureza.</li>
                 <li>Evite fazer trilhas sozinho ou em horários inadequados.</li>
+                <a href="segurança.html">Ver mais</a>
             </ul>
+
         </section>
     </main>
 

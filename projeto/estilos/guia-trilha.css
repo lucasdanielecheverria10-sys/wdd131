@@ -38,9 +38,10 @@ header>a {
 
 header img {
     display: block;
-    width: 65px;
+    width: 250px;
     height: auto;
 }
+
 
 nav ul {
     display: flex;
@@ -127,6 +128,7 @@ p {
     border-radius: 6px;
     text-decoration: none;
     font-weight: bold;
+
 }
 
 .principal a:hover,
@@ -210,6 +212,108 @@ footer p {
     margin-bottom: 0.35rem;
 }
 
+.fw1 {
+    padding: 1.25rem;
+    background-color: var(--form, #f9f7fa);
+    border: 1px solid var(--border, #d8d0dc);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.fw1 fieldset {
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+    border: 1px solid var(--border, #d8d0dc);
+    border-radius: 6px;
+}
+
+.fw1 legend {
+    padding: 0 .4rem;
+    color: var(--cor-principal);
+    font-weight: 700;
+}
+
+.fw1 label {
+    display: block;
+    margin: 1rem 0 .35rem;
+    font-weight: 700;
+}
+
+.required {
+    color: #a21b1b;
+}
+
+.optional,
+.hint {
+    color: var(--cor-secundaria);
+    font-size: .88rem;
+    font-weight: normal;
+}
+
+.hint {
+    margin: -.25rem 0 .5rem;
+    font-style: italic;
+}
+
+.fw1 select,
+.fw1 input[type="date"],
+.fw1 input[type="text"],
+.fw1 input[type="tel"],
+.fw1 input[type="email"],
+.fw1 textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: .7rem;
+    color: var(--text, #222);
+    background-color: #fff;
+    border: 1px solid #918282;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.fw1 textarea {
+    resize: vertical;
+}
+
+.fw1 input:focus,
+.fw1 select:focus,
+.fw1 textarea:focus {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 1px;
+}
+
+.fw1 input[type="radio"],
+.fw1 input[type="checkbox"] {
+    accent-color: var(--cor-principal);
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: .55rem 0;
+}
+
+.fw1 .btn-submit {
+    display: inline-block;
+    padding: .75rem 1.5rem;
+    background-color: var(--cor-principal);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fw1 .btn-submit:hover {
+    opacity: 0.9;
+}
+
 /* Ajustes para tablets e celulares */
 @media (max-width: 700px) {
     header {
@@ -241,5 +345,9 @@ footer p {
 
     #seguranca {
         padding: 1.5rem;
+    }
+
+    .fw1 {
+        padding: 1.75rem;
     }
 }
