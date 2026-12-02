@@ -9,7 +9,8 @@
         content="Conheça as principais trilhas de Florianópolis, descubra seus níveis de dificuldade e confira dicas para fazer caminhadas com segurança.">
     <title>Guia de Trilhas de Florianópolis</title>
     <link rel="stylesheet" href="estilos/guia-trilha.css">
-    <script src="scripts/guia-trilha.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+    <script src="scripts/seguranca.js" defer></script>
 </head>
 
 <body>
@@ -29,7 +30,66 @@
     </header>
 
     <main>
+        <section class="principal">
+
+            <h1>Trilhas com segurança</h1>
+            <p>
+                Prepare-se para sua aventura e descubra como aproveitar as trilhas com responsabilidade.
+            </p>
+
+            <img src="imagens/logo-seguranca.webp" alt="imagem principal da pagina de segurança">
+        </section>
+
+        <section aria-labelledby="titulo-antes">
+            <h2 id="titulo-antes">Antes de sair</h2>
+            <div class="cuidados-container">
+                <article class="cuidado-card">
+                    <img src="imagens/calcados.webp" alt="Calçado para trilha">
+                    <h3>Calçado adequado</h3>
+                    <p>Utilize calçados apropriados para caminhada.</p>
+                </article>
+                <article class="cuidado-card">
+                    <img src="imagens/hidratacao.webp" alt="garrafa para trilha">
+                    <h3>Hidratação</h3>
+                    <p>Leve água suficiente para o percurso.</p>
+                </article>
+                <article class="cuidado-card">
+                    <img src="imagens/protetor-solar.webp" alt="Protetor solar">
+                    <h3>Proteção solar</h3>
+                    <p>Utilize protetor solar e proteção contra o sol.</p>
+                </article>
+                <article class="cuidado-card">
+                    <img src="imagens/previsao.webp" alt="Verificação do clima">
+                    <h3>Previsão do tempo</h3>
+                    <p>Confira as condições climáticas antes de sair.</p>
+                </article>
+            </div>
+        </section>
+
+        <section aria-labelledby="titulo-durante">
+            <h2 id="titulo-durante">Durante a caminhada</h2>
+            <ul>
+                <li>Respeite as sinalizações.</li>
+                <li>Não saia dos caminhos demarcados.</li>
+                <li>Evite caminhar sozinho.</li>
+                <li>Não deixe lixo na natureza.</li>
+                <li>Respeite os animais e a vegetação.</li>
+            </ul>
+        </section>
+
+        <section id="checklist" aria-labelledby="titulo-checklist">
+            <h2 id="titulo-checklist">Checklist do aventureiro</h2>
+            <p>Confira se você está preparado:</p>
+
+            <div id="lista-checklist" role="group" aria-label="Itens para levar na trilha"></div>
+
+            <div class="checklist-footer">
+                <p id="progresso" aria-live="polite"></p>
+                <button type="button" id="btn-limpar">Desmarcar tudo</button>
+            </div>
+        </section>
     </main>
+
 
     <footer>
         <p>&copy;<span id="anoatual"></span> | Lucas Daniel Gomes Echeverria | Santa Catarina</p>
