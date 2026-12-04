@@ -278,12 +278,7 @@ section[aria-labelledby="titulo-apresentacao"] {
     margin-top: 0.25rem;
 }
 
-/* Dicas de segurança */
-#seguranca {
-    padding: 2rem;
-    background-color: var(--cor-secundaria);
-    border-radius: 10px;
-}
+
 
 #seguranca ul {
     max-width: 750px;
