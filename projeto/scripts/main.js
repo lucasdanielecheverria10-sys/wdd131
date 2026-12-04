@@ -43,6 +43,11 @@ const trilhas = [
 
 function criarCartoesTrilhas() {
     const container = document.querySelector("#trilhas-destaque .trilhas-container");
+
+    if (!container) {
+        return;
+    }
+
     container.innerHTML = "";
 
     trilhas.forEach((trilha) => {
