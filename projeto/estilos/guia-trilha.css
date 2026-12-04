@@ -29,6 +29,9 @@ header {
     gap: 1.5rem;
     padding: 1rem 5%;
     background-color: var(--cor-principal);
+    color: var(--cor-branco);
+    text-decoration: none;
+    font-weight: bold;
 }
 
 header>a {
@@ -134,6 +137,100 @@ p {
 .principal a:focus,
 .trilha-card a:hover,
 .trilha-card a:focus {
+    background-color: #173d2e;
+}
+
+/* Dicas de segurança */
+#seguranca {
+    padding: 2.5rem 2rem;
+    background-color: var(--cor-secundaria);
+    border-radius: 12px;
+    border-left: 6px solid var(--cor-principal);
+}
+
+#seguranca h2 {
+    margin-bottom: 1.5rem;
+}
+
+/* Lista principal de dicas */
+#seguranca>ul {
+    max-width: 750px;
+    margin: 0 auto 2rem;
+    padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+    background-color: var(--cor-branco);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#seguranca>ul li {
+    margin-bottom: 0.65rem;
+}
+
+#seguranca>ul li:last-child {
+    margin-bottom: 0;
+}
+
+/* Bloco de contatos de emergência */
+.contatos-emergencia {
+    max-width: 750px;
+    margin: 0 auto 2rem;
+    padding: 1.5rem;
+    background-color: var(--cor-branco);
+    border: 1px solid #e6c896;
+    border-left: 5px solid var(--cor-destaque);
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.contatos-emergencia h3 {
+    color: var(--cor-principal);
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+}
+
+.contatos-emergencia ul {
+    list-style: none;
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.75rem;
+}
+
+.contatos-emergencia li {
+    background-color: var(--cor-fundo);
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    border: 1px solid #e2e6e3;
+}
+
+.contatos-emergencia a {
+    color: var(--cor-principal);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.contatos-emergencia a:hover,
+.contatos-emergencia a:focus {
+    color: #173d2e;
+    text-decoration: underline;
+}
+
+/* Botão "Ver mais" */
+.btn-ver-mais {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+    color: var(--cor-branco);
+    background-color: var(--cor-principal);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.btn-ver-mais:hover,
+.btn-ver-mais:focus {
     background-color: #173d2e;
 }
 
