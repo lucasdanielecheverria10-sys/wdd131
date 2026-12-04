@@ -31,61 +31,38 @@
     <main>
         <section id="inicio" class="principal" aria-labelledby="titulo-principal">
             <h1 id="titulo-principal">Explore Florianópolis</h1>
-            <img src="imagens/paisagem.webp" alt="Paisagem natural de uma trilha em Florianópolis">
+            <img src="imagens/paisagem.webp" alt="Paisagem natural de uma trilha em Florianópolis" loading="lazy">
             <p>Conheça caminhos, paisagens e experiências ao ar livre na Ilha da Magia.</p>
             <a href="trilhas.html">Conheça as trilhas</a>
-            <section class="formulario-trilha"></section>
-            <form action="avaliacao.html" method="get" class="fw1" id="form-trilha">
+            <section class="formulario-trilha" aria-labelledby="titulo-formulario">
+                <form class="fw1" id="form-trilha">
+                    <h2 id="titulo-formulario">Encontre sua próxima aventura!</h2>
+                    <p>Conte quais são suas preferências para encontrar trilhas no catálogo.</p>
 
-                <h2>Encontre sua próxima aventura!</h2>
-                <p>Responda algumas perguntas e descubra qual tipo de trilha combina com você.</p>
+                    <fieldset>
+                        <legend>Seu perfil de caminhada</legend>
 
-                <fieldset>
-                    <legend>Venha ser um trilheiro</legend>
+                        <label for="experiencia">Qual seu nível de experiência?</label>
+                        <select id="experiencia" name="dificuldade">
+                            <option value="">Qualquer nível</option>
+                            <option value="fácil">Iniciante</option>
+                            <option value="moderada">Intermediário</option>
+                            <option value="difícil">Experiente</option>
+                        </select>
 
-                    <label for="nome">Nome: <span class="required">*</span></label>
-                    <input type="text" id="nome" name="nome" required>
+                        <label for="distancia">Qual distância máxima você prefere caminhar?</label>
+                        <select id="distancia" name="distancia">
+                            <option value="">Qualquer distância</option>
+                            <option value="5">Até 5 km</option>
+                            <option value="10">Até 10 km</option>
+                            <option value="20">Até 20 km</option>
+                        </select>
+                    </fieldset>
 
-                    <label for="fone">Telefone: <span class="required">*</span></label>
-                    <input type="tel" id="fone" name="fone" placeholder="(48) 99999-9999" required>
-
-                    <label for="email">Email: <span class="required">*</span></label>
-                    <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
-                </fieldset>
-
-                <fieldset>
-                    <legend>Procurando pela sua melhor trilha</legend>
-
-                    <label for="experiencia">Qual seu nível de experiência? <span class="required">*</span></label>
-                    <select id="experiencia" name="experiencia" required>
-                        <option value="">Selecione</option>
-                        <option value="facil">Iniciante</option>
-                        <option value="moderado">Intermediário</option>
-                        <option value="dificil">Experiente</option>
-                    </select>
-
-                    <label for="distancia">Qual distância você prefere? <span class="required">*</span></label>
-                    <select id="distancia" name="distancia" required>
-                        <option value="">Selecione</option>
-                        <option value="5">Até 5 km</option>
-                        <option value="10">De 5 a 10 km</option>
-                        <option value="mais">Mais de 10 km</option>
-                    </select>
-
-                    <label for="paisagem">Qual paisagem prefere? <span class="required">*</span></label>
-                    <select id="paisagem" name="paisagem" required>
-                        <option value="">Selecione</option>
-                        <option value="praia">Praias</option>
-                        <option value="floresta">Florestas</option>
-                        <option value="mirante">Mirantes</option>
-                        <option value="todas">Todas</option>
-                    </select>
-                </fieldset>
-
-                <button type="submit" class="btn-submit">Encontrar trilhas</button>
-        </section>
-        </form>
-
+                    <button type="submit" class="btn-submit">Encontrar trilhas</button>
+                    <p id="mensagem-formulario" class="mensagem-formulario" aria-live="polite"></p>
+                </form>
+            </section>
         </section>
 
         <section aria-labelledby="titulo-apresentacao">
@@ -99,20 +76,7 @@
 
         <section id="trilhas-destaque" aria-labelledby="titulo-destaques">
             <h2 id="titulo-destaques">Trilhas em destaque</h2>
-            <div class="trilhas-container">
-                <article class="trilha-card">
-                    <a href="trilhas.html">Ver trilha</a>
-                </article>
-
-                <article class="trilha-card">
-                    <a href="trilhas.html">Ver trilha</a>
-                </article>
-
-                <article class="trilha-card">
-
-                    <a href="trilhas.html">Ver trilha</a>
-                </article>
-            </div>
+            <div class="trilhas-container"></div>
         </section>
 
         <section id="seguranca" aria-labelledby="titulo-seguranca">
@@ -132,7 +96,7 @@
     </main>
 
     <footer>
-        <p>&copy;<span id="anoatual"></span>Guia de Trilhas de Florianópolis | Lucas Daniel Gomes Echeverria | Santa
+        <p>&copy; <span id="anoatual"></span> Guia de Trilhas de Florianópolis | Lucas Daniel Gomes Echeverria | Santa
             Catarina</p>
         <p><span id="ultimaModificacao"></span></p>
         <a href="referencias.html">Referências</a>

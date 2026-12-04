@@ -21,117 +21,128 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     const gridContainer = document.querySelector(".grid");
-    const tituloGaleria = document.querySelector("#galeria");
-    const tituloOriginal = tituloGaleria ? tituloGaleria.textContent : "Trilhas";
+    const filtroDificuldade = document.querySelector("#filtro-dificuldade");
+    const filtroDistancia = document.querySelector("#filtro-distancia");
+    const ordenacao = document.querySelector("#ordenacao");
+    const contador = document.querySelector("#contador-resultados");
 
-    if (!gridContainer) {
-        console.error("Elemento .grid não encontrado no HTML.");
+    if (!gridContainer || !filtroDificuldade || !filtroDistancia || !ordenacao) {
+        console.error("Não foi possível localizar todos os controles do catálogo.");
         return;
     }
+
+    const pesoDificuldade = { "fácil": 1, "moderada": 2, "difícil": 3 };
+
     function calcularTempoTrilha(distanciaKm, dificuldade) {
-        // Velocidade média estimada em trilhas (km/h)
+        // Estimativa aproximada para ida e volta; o tempo real varia conforme o terreno e a pessoa.
         const velocidades = {
-            "fácil": 3.5,     // Terreno mais plano, calçado ou sem grandes obstáculos
-            "moderada": 2.5,  // Subidas médias, pedras, raízes
-            "difícil": 1.2   // Subidas muito íngremes, escalaminhada, terreno técnico
+            "fácil": 3.5,
+            "moderada": 2.5,
+            "difícil": 1.2
         };
 
-        const velocidade = velocidades[dificuldade] | 2.5;
+        const velocidade = velocidades[dificuldade] || 2.5;
         const tempoEmMinutos = Math.round(((distanciaKm * 2) / velocidade) * 60);
 
-        // Formata para "45 min" ou "1h 30min"
-        if (tempoEmMinutos < 60) {
-            return `${tempoEmMinutos} min`;
-        }
+        if (tempoEmMinutos < 60) return `${tempoEmMinutos} min`;
+
         const horas = Math.floor(tempoEmMinutos / 60);
         const minutos = tempoEmMinutos % 60;
         return minutos > 0 ? `${horas}h ${minutos}min` : `${horas}h`;
     }
 
-    const pesoDificuldade = { "fácil": 1, "moderada": 2, "difícil": 3 };
-
     function exibirTrilhas(lista) {
         gridContainer.innerHTML = "";
+
+        if (lista.length === 0) {
+            gridContainer.innerHTML = '<p class="sem-resultados">Nenhuma trilha encontrada com esses filtros. Tente alterar os critérios.</p>';
+            contador.textContent = "Nenhum resultado encontrado.";
+            return;
+        }
+
         lista.forEach((trilha) => {
             const card = document.createElement("article");
             card.classList.add("trilha-card");
-            card.innerHTML = `
-        <img src="${trilha.imagem}" alt="Foto da trilha ${trilha.nome}" loading="lazy">
-        <h3>${trilha.nome}</h3>
-        <p><strong>Localização:</strong> ${trilha.localizacao}</p>
-        <p><strong>Distância(Somente ida):</strong> ${trilha.distancia} km</p>
-        <p><strong>Dificuldade:</strong> ${trilha.dificuldade}</p>
-      <p><strong>Duração Média(Ida e volta):</strong> ${calcularTempoTrilha(trilha.distancia, trilha.dificuldade)}</p>
-        `;
+
+            const imagem = document.createElement("img");
+            imagem.src = trilha.imagem;
+            imagem.alt = `Paisagem da trilha ${trilha.nome}`;
+            imagem.loading = "lazy";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = trilha.nome;
+
+            const local = document.createElement("p");
+            local.innerHTML = `<strong>Localização:</strong> ${trilha.localizacao}`;
+
+            const distancia = document.createElement("p");
+            distancia.innerHTML = `<strong>Distância (somente ida):</strong> ${trilha.distancia} km`;
+
+            const dificuldade = document.createElement("p");
+            dificuldade.innerHTML = `<strong>Dificuldade:</strong> ${trilha.dificuldade}`;
+
+            const tempo = document.createElement("p");
+            tempo.innerHTML = `<strong>Tempo estimado (ida e volta):</strong> ${calcularTempoTrilha(trilha.distancia, trilha.dificuldade)}`;
+
+            card.append(imagem, titulo, local, distancia, dificuldade, tempo);
             gridContainer.appendChild(card);
         });
+
+        contador.textContent = `${lista.length} trilha(s) encontrada(s).`;
     }
 
-    function marcarFiltroAtivo(botaoClicado) {
-        document.querySelectorAll(".filtros a").forEach((link) => {
-            link.classList.remove("ativo");
+    function aplicarFiltros() {
+        const dificuldadeSelecionada = filtroDificuldade.value;
+        const distanciaMaxima = Number(filtroDistancia.value);
+
+        let resultado = trilhas.filter((trilha) => {
+            const correspondeDificuldade =
+                !dificuldadeSelecionada || trilha.dificuldade === dificuldadeSelecionada;
+            const correspondeDistancia =
+                !distanciaMaxima || trilha.distancia <= distanciaMaxima;
+
+            return correspondeDificuldade && correspondeDistancia;
         });
-        if (botaoClicado) botaoClicado.classList.add("ativo");
+
+        switch (ordenacao.value) {
+            case "menor-distancia":
+                resultado.sort((a, b) => a.distancia - b.distancia);
+                break;
+            case "maior-distancia":
+                resultado.sort((a, b) => b.distancia - a.distancia);
+                break;
+            case "mais-facil":
+                resultado.sort((a, b) => pesoDificuldade[a.dificuldade] - pesoDificuldade[b.dificuldade]);
+                break;
+            case "mais-dificil":
+                resultado.sort((a, b) => pesoDificuldade[b.dificuldade] - pesoDificuldade[a.dificuldade]);
+                break;
+            default:
+                resultado.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        }
+
+        exibirTrilhas(resultado);
     }
 
-    function resetarFiltro() {
-        marcarFiltroAtivo(null);
-        if (tituloGaleria) tituloGaleria.textContent = tituloOriginal;
-        exibirTrilhas(trilhas);
+    filtroDificuldade.addEventListener("change", aplicarFiltros);
+    filtroDistancia.addEventListener("change", aplicarFiltros);
+    ordenacao.addEventListener("change", aplicarFiltros);
+
+
+
+    // Recupera as preferências selecionadas no formulário da página inicial.
+    const parametros = new URLSearchParams(window.location.search);
+    const dificuldadeUrl = parametros.get("dificuldade");
+    const distanciaUrl = parametros.get("distancia");
+
+    if (dificuldadeUrl && [...filtroDificuldade.options].some(opcao => opcao.value === dificuldadeUrl)) {
+        filtroDificuldade.value = dificuldadeUrl;
+    }
+    if (distanciaUrl && [...filtroDistancia.options].some(opcao => opcao.value === distanciaUrl)) {
+        filtroDistancia.value = distanciaUrl;
     }
 
-    const btnMaiorDist = document.querySelector("#maior-distancia");
-    const btnMenorDist = document.querySelector("#menor-distancia");
-    const btnMaiorDif = document.querySelector("#maior-dificuldade");
-    const btnMenorDif = document.querySelector("#menor-dificuldade");
-
-    if (btnMaiorDist) {
-        btnMaiorDist.addEventListener("click", (e) => {
-            e.preventDefault();
-            if (e.currentTarget.classList.contains("ativo")) return resetarFiltro();
-            marcarFiltroAtivo(e.currentTarget);
-            if (tituloGaleria) tituloGaleria.textContent = "Trilhas: Maior Percurso";
-            const ordenadas = [...trilhas].sort((a, b) => b.distancia - a.distancia);
-            exibirTrilhas(ordenadas);
-        });
-    }
-
-    if (btnMenorDist) {
-        btnMenorDist.addEventListener("click", (e) => {
-            e.preventDefault();
-            if (e.currentTarget.classList.contains("ativo")) return resetarFiltro();
-            marcarFiltroAtivo(e.currentTarget);
-            if (tituloGaleria) tituloGaleria.textContent = "Trilhas: Menor Percurso";
-            const ordenadas = [...trilhas].sort((a, b) => a.distancia - b.distancia);
-            exibirTrilhas(ordenadas);
-        });
-    }
-
-    if (btnMaiorDif) {
-        btnMaiorDif.addEventListener("click", (e) => {
-            e.preventDefault();
-            if (e.currentTarget.classList.contains("ativo")) return resetarFiltro();
-            marcarFiltroAtivo(e.currentTarget);
-            if (tituloGaleria) tituloGaleria.textContent = "Trilhas: Mais Difíceis";
-            const ordenadas = [...trilhas].sort(
-                (a, b) => pesoDificuldade[b.dificuldade] - pesoDificuldade[a.dificuldade]
-            );
-            exibirTrilhas(ordenadas);
-        });
-    }
-
-    if (btnMenorDif) {
-        btnMenorDif.addEventListener("click", (e) => {
-            e.preventDefault();
-            if (e.currentTarget.classList.contains("ativo")) return resetarFiltro();
-            marcarFiltroAtivo(e.currentTarget);
-            if (tituloGaleria) tituloGaleria.textContent = "Trilhas: Mais Fáceis";
-            const ordenadas = [...trilhas].sort(
-                (a, b) => pesoDificuldade[a.dificuldade] - pesoDificuldade[b.dificuldade]
-            );
-            exibirTrilhas(ordenadas);
-        });
-    }
-
-    exibirTrilhas(trilhas);
+    aplicarFiltros();
 });
+
+

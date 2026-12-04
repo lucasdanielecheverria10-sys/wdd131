@@ -5,9 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Lucas Daniel Gomes Echeverria">
-    <meta name="description"
-        content="Conheça as principais trilhas de Florianópolis, descubra seus níveis de dificuldade e confira dicas para fazer caminhadas com segurança.">
-    <title>Guia de Trilhas de Florianópolis</title>
+    <meta name="description" content="Explore trilhas de Florianópolis e encontre opções por dificuldade e distância.">
+    <title>Trilhas | Guia de Trilhas de Florianópolis</title>
     <link rel="stylesheet" href="estilos/guia-trilha.css">
     <script src="scripts/main.js" defer></script>
     <script src="scripts/trilha.js" defer></script>
@@ -16,38 +15,68 @@
 <body>
     <header>
         <a href="index.html" aria-label="Página inicial do Guia de Trilhas de Florianópolis">
-            <img src="imagens/logo.webp" alt="Logotipo do Guia de Trilhas de Florianópolis">
+            <img src="imagens/logo.webp" alt="Logotipo do Guia de Trilhas de Florianópolis" loading="lazy">
         </a>
-        <h1>Trilhas</h1>
+
+
         <div class="menus-header">
             <nav aria-label="Navegação principal">
                 <ul>
                     <li><a href="index.html">Início</a></li>
-                    <li><a href="trilhas.html">Trilhas</a></li>
+                    <li><a href="trilhas.html" aria-current="page">Trilhas</a></li>
                     <li><a href="seguranca.html">Segurança</a></li>
                     <li><a href="referencias.html">Referências</a></li>
-                </ul>
-            </nav>
-            <nav aria-label="Filtros de trilhas">
-                <ul id="menu-principal" class="filtros">
-                    <li><a href="#" id="maior-distancia">Maior Percurso</a></li>
-                    <li><a href="#" id="menor-distancia">Menor Percurso</a></li>
-                    <li><a href="#" id="maior-dificuldade">Mais Difíceis</a></li>
-                    <li><a href="#" id="menor-dificuldade">Mais Fáceis</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main id="inicio">
+        <section class="filtros-painel" aria-labelledby="titulo-filtros">
+            <h1 id="titulo-filtros">Encontre sua trilha</h1>
+            <p>Use os filtros para encontrar um percurso de acordo com sua experiência e disponibilidade.</p>
+            <div class="controles-filtro">
+
+                <label for="filtro-dificuldade">Nível de dificuldade</label>
+                <select id="filtro-dificuldade">
+                    <option value="">Todos os níveis</option>
+                    <option value="fácil">Fácil</option>
+                    <option value="moderada">Moderada</option>
+                    <option value="difícil">Difícil</option>
+                </select>
+            </div>
+            <div class="controles-filtro">
+                <label for="filtro-distancia">Distância máxima (somente ida)</label>
+                <select id="filtro-distancia">
+                    <option value="">Qualquer distância</option>
+                    <option value="2">Até 2 km</option>
+                    <option value="3">Até 3 km</option>
+                    <option value="5">Até 5 km</option>
+                    <option value="10">Até 10 km</option>
+                </select>
+            </div>
+            <div class="controles-filtro">
+                <label for="ordenacao">Ordenar resultados</label>
+                <select id="ordenacao">
+                    <option value="nome">Nome</option>
+                    <option value="menor-distancia">Menor distância</option>
+                    <option value="maior-distancia">Maior distância</option>
+                    <option value="mais-facil">Mais fáceis primeiro</option>
+                    <option value="mais-dificil">Mais difíceis primeiro</option>
+                </select>
+            </div>
+
+        </section>
+
         <section aria-labelledby="galeria">
-            <h2 id="galeria">As Trilhas de Florianópolis</h2>
+            <h2 id="galeria">Trilhas de Florianópolis</h2>
+            <p id="contador-resultados" aria-live="polite"></p>
             <div class="grid" aria-live="polite"></div>
         </section>
     </main>
 
     <footer>
-        <p>&copy;<span id="anoatual"></span>Guia de Trilhas de Florianópolis | Lucas Daniel Gomes Echeverria | Santa
+        <p>&copy; <span id="anoatual"></span> Guia de Trilhas de Florianópolis | Lucas Daniel Gomes Echeverria | Santa
             Catarina</p>
         <p><span id="ultimaModificacao"></span></p>
         <a href="referencias.html">Referências</a>

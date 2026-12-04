@@ -406,22 +406,6 @@ footer a:focus {
     margin: .55rem 0;
 }
 
-.fw1 .btn-submit {
-    display: inline-block;
-    padding: .75rem 1.5rem;
-    background-color: var(--cor-principal);
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.fw1 .btn-submit:hover {
-    opacity: 0.9;
-}
-
 /* === ADIÇÕES PARA A PÁGINA DE TRILHAS E FILTROS === */
 
 /* Organiza os dois menus no cabeçalho em coluna */
@@ -726,5 +710,80 @@ section[aria-labelledby="titulo-durante"] li {
     .checklist-footer {
         flex-direction: column;
         text-align: center;
+    }
+}
+
+/* Ajustes de formulário e filtros do catálogo */
+.formulario-trilha {
+    max-width: 700px;
+    margin: 2.5rem auto 0;
+}
+
+.formulario-trilha>form {
+    width: 100%;
+}
+
+.mensagem-formulario {
+    margin-top: 1rem;
+    color: var(--cor-principal);
+    font-weight: bold;
+}
+
+.filtros-painel {
+    padding: 2rem;
+    background-color: var(--cor-secundaria);
+    border-radius: 12px;
+}
+
+.filtros-painel h1 {
+    color: var(--cor-principal);
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+.filtros-painel>p {
+    text-align: center;
+}
+
+.controles-filtro {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.6rem;
+}
+
+.controles-filtro label {
+    font-weight: bold;
+}
+
+.controles-filtro select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem;
+    border: 1px solid #918282;
+    border-radius: 5px;
+    background: #fff;
+    font: inherit;
+}
+
+.controles-filtro button {
+    min-height: 2.75rem;
+}
+
+.sem-resultados {
+    grid-column: 1 / -1;
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--cor-branco);
+    border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+    .controles-filtro {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros-painel {
+        padding: 1.25rem;
     }
 }
